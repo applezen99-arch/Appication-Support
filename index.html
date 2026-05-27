@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐧 IT Application Support System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sw:260px;--th:64px;
+  --primary:#dc2626;--primary-d:#b91c1c;--primary-l:#ef4444;
+  --purple:#7c3aed;--cyan:#0891b2;--green:#059669;--yellow:#d97706;
+  --red:#dc2626;--orange:#ea580c;--pink:#db2777;
+  --sidebar:#7f1d1d;--bg:#fff8f8;--card:#fff;
+  --text:#1c0a0a;--t2:#5c3333;--t3:#a87070;
+  --border:#fde8e8;--radius:14px;--rs:8px;
+  --sh:0 1px 3px rgba(180,0,0,.07),0 1px 2px rgba(180,0,0,.04);
+  --shm:0 4px 12px rgba(180,0,0,.08),0 2px 6px rgba(180,0,0,.04);
+  --shl:0 10px 30px rgba(180,0,0,.14);
+  --tr:all .2s ease;
+}
+body{font-family:'Sarabun',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;display:flex;min-height:100vh;font-size:15px}
+
+/* === SIDEBAR === */
+.sidebar{width:var(--sw);background:var(--sidebar);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,.3);overflow:hidden}
+.sb-logo{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo-icon{width:52px;height:52px;background:linear-gradient(135deg,#dc2626,#991b1b);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:12px;box-shadow:0 4px 16px rgba(220,38,38,.45);line-height:1}
+.logo-t{color:#fff;font-size:14px;font-weight:700;line-height:1.2}
+.logo-s{color:rgba(255,255,255,.4);font-size:11px;margin-top:3px}
+.sb-nav{flex:1;padding:14px 10px;overflow-y:auto}
+.sb-nav::-webkit-scrollbar{width:4px}.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+.nav-lbl{color:rgba(255,255,255,.28);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:10px 12px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.6);cursor:pointer;transition:var(--tr);margin-bottom:2px;font-size:14px;font-weight:500;user-select:none}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.nav-item.active{background:linear-gradient(135deg,rgba(220,38,38,.35),rgba(153,27,27,.25));color:#fff;box-shadow:inset 0 0 0 1px rgba(248,113,113,.3)}
+.nav-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.06);flex-shrink:0}
+.nav-item.active .nav-icon{background:rgba(220,38,38,.35);color:#fca5a5}
+.nav-badge{margin-left:auto;background:#ef4444;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;min-width:20px;text-align:center}
+.sb-foot{padding:16px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+.u-name{color:#fff;font-size:13px;font-weight:600}.u-role{color:rgba(255,255,255,.4);font-size:11px}
+
+/* === MAIN === */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* === TOPBAR === */
+.topbar{height:var(--th);background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:90;box-shadow:var(--sh)}
+.page-title{font-size:18px;font-weight:700;color:var(--text);flex:1}
+.page-title small{color:var(--t3);font-weight:400;font-size:13px;margin-left:8px}
+
+/* === BUTTONS === */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:var(--rs);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:var(--tr);text-decoration:none;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-l));color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(220,38,38,.45)}
+.btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 2px 8px rgba(5,150,105,.3)}
+.btn-success:hover{transform:translateY(-1px)}
+.btn-warning{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;box-shadow:0 2px 8px rgba(217,119,6,.3)}
+.btn-warning:hover{transform:translateY(-1px)}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.3)}
+.btn-danger:hover{transform:translateY(-1px)}
+.btn-purple{background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:#fff;box-shadow:0 2px 8px rgba(124,58,237,.3)}
+.btn-purple:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--t2);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:var(--bg);color:var(--text);border-color:#94a3b8}
+.btn-sm{padding:5px 12px;font-size:13px}
+.btn-xs{padding:3px 9px;font-size:12px}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:50%;background:transparent;border:1.5px solid var(--border);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:var(--tr)}
+.btn-icon:hover{background:var(--bg);color:var(--text)}
+
+/* === CONTENT === */
+.content{flex:1;padding:24px 28px}
+.view{display:none}.view.active{display:block}
+
+/* === STAT CARDS === */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shm);display:flex;align-items:center;gap:14px;transition:var(--tr);border:1px solid var(--border);cursor:default}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shl)}
+.stat-ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.stat-ic.blue{background:linear-gradient(135deg,#fee2e2,#fecaca);color:var(--primary)}
+.stat-ic.yellow{background:linear-gradient(135deg,#fef3c7,#fde68a);color:var(--yellow)}
+.stat-ic.purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:var(--purple)}
+.stat-ic.green{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:var(--green)}
+.stat-ic.red{background:linear-gradient(135deg,#fee2e2,#fecaca);color:var(--red)}
+.stat-ic.cyan{background:linear-gradient(135deg,#cffafe,#a5f3fc);color:var(--cyan)}
+.stat-val{font-size:26px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.stat-lbl{color:var(--t2);font-size:12px;font-weight:500}
+.stat-sub{font-size:11px;color:var(--t3);margin-top:3px}
+
+/* === CHARTS === */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shm);border:1px solid var(--border)}
+.chart-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chart-title{font-size:14px;font-weight:700;color:var(--text)}
+.chart-wrap{position:relative;height:190px}
+
+/* === CARD === */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shm);border:1px solid var(--border);overflow:hidden}
+.card-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-size:14px;font-weight:700;color:var(--text)}
+.card-bd{padding:20px}
+
+/* === TABLE === */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead{background:#f8fafc}
+th{padding:11px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 14px;font-size:14px;color:var(--text);border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:#f8fafc}
+
+/* === BADGES === */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-open{background:#fee2e2;color:#b91c1c}
+.b-inprogress{background:#fef3c7;color:#92400e}
+.b-pending{background:#ede9fe;color:#5b21b6}
+.b-closed{background:#d1fae5;color:#065f46}
+.b-critical{background:#fee2e2;color:#991b1b}
+.b-high{background:#ffedd5;color:#9a3412}
+.b-medium{background:#fef3c7;color:#92400e}
+.b-low{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+
+/* === FILTERS === */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);background:#fafbfc}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:13px}
+.input,.sel{width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:14px;color:var(--text);background:#fff;transition:var(--tr);outline:none}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.search-wrap .input{padding-left:35px}
+
+/* === FORM === */
+.form-wrap{background:var(--card);border-radius:var(--radius);box-shadow:var(--shm);border:1px solid var(--border);padding:28px;max-width:860px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-group.third{grid-column:span 1}
+label.lbl{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.3px}
+.req{color:var(--red);margin-left:2px}
+textarea.input{resize:vertical;min-height:90px}
+.form-hint{font-size:12px;color:var(--t3);margin-top:3px}
+
+.priority-row{display:flex;gap:8px}
+.pri-opt{flex:1;border:2px solid var(--border);border-radius:8px;padding:9px 6px;cursor:pointer;text-align:center;transition:var(--tr);font-size:12px;font-weight:600;color:var(--t2)}
+.pri-opt:hover{transform:translateY(-1px);border-color:#94a3b8}
+.pri-opt.sel-critical{border-color:var(--red);background:#fee2e2;color:var(--red)}
+.pri-opt.sel-high{border-color:var(--orange);background:#ffedd5;color:var(--orange)}
+.pri-opt.sel-medium{border-color:var(--yellow);background:#fef3c7;color:var(--yellow)}
+.pri-opt.sel-low{border-color:var(--green);background:#d1fae5;color:var(--green)}
+.pri-icon{font-size:18px;display:block;margin-bottom:4px}
+
+/* === DETAIL === */
+.detail-layout{display:grid;grid-template-columns:1fr 340px;gap:18px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.info-item label{display:block;color:var(--t3);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.info-item .val{font-size:14px;font-weight:600;color:var(--text)}
+.problem-box{background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;padding:14px;margin:14px 0}
+.problem-box h4{font-size:12px;color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.problem-box p{font-size:14px;color:var(--text);line-height:1.7}
+.solution-box{background:#f0fdf4;border:1.5px solid #a7f3d0;border-radius:10px;padding:14px;margin:14px 0}
+.solution-box h4{font-size:12px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.action-row{display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap}
+
+/* === TIMELINE === */
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:10px;position:relative}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--border)}
+.tl-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;position:relative;z-index:1}
+.tl-dot.blue{background:#fee2e2;color:var(--primary)}
+.tl-dot.yellow{background:#fef3c7;color:var(--yellow)}
+.tl-dot.purple{background:#ede9fe;color:var(--purple)}
+.tl-dot.green{background:#d1fae5;color:var(--green)}
+.tl-dot.gray{background:#f1f5f9;color:var(--t3)}
+.tl-body{flex:1;padding-bottom:18px}
+.tl-title{font-size:13px;font-weight:600;color:var(--text)}
+.tl-time{font-size:11px;color:var(--t3);margin-top:1px}
+.tl-note{font-size:12px;color:var(--t2);margin-top:6px;background:#f8fafc;padding:7px 10px;border-radius:6px;border-left:3px solid var(--border)}
+
+/* === SETUP === */
+.tabs{display:flex;gap:3px;border-bottom:2px solid var(--border);margin-bottom:22px;overflow-x:auto}
+.tab-btn{padding:9px 18px;border-radius:9px 9px 0 0;cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);border:none;background:transparent;transition:var(--tr);font-family:inherit;white-space:nowrap}
+.tab-btn:hover{color:var(--primary);background:#fff0f0}
+.tab-btn.active{color:var(--primary);background:#fff;border:2px solid var(--border);border-bottom:2px solid #fff;margin-bottom:-2px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+.setup-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.setup-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-radius:var(--rs);border:1px solid var(--border)}
+.setup-item-name{font-size:14px;font-weight:600;color:var(--text)}
+.setup-item-sub{font-size:12px;color:var(--t3);margin-top:2px}
+.setup-item-acts{display:flex;gap:6px}
+.sub-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sub-tag{background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:500;padding:3px 9px;border-radius:100px}
+.add-row{display:flex;gap:10px;margin-top:12px}
+
+/* === MODAL === */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px;box-shadow:var(--shl);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;animation:slideUp .2s ease}
+.modal-lg{max-width:680px}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-hd{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:16px;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:50%;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t2);transition:var(--tr)}
+.modal-close:hover{background:var(--border);color:var(--text)}
+.modal-bd{padding:22px}
+.modal-ft{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* === TOAST === */
+#toast-box{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:#fff;border-radius:12px;padding:13px 16px;box-shadow:var(--shl);display:flex;align-items:center;gap:10px;min-width:260px;max-width:360px;border-left:4px solid var(--green);animation:tSlide .3s ease;font-size:14px;font-weight:500}
+.toast.error{border-color:var(--red)}.toast.warn{border-color:var(--yellow)}
+.toast-icon{font-size:17px}
+.toast.success .toast-icon{color:var(--green)}.toast.error .toast-icon{color:var(--red)}.toast.warn .toast-icon{color:var(--yellow)}
+@keyframes tSlide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* === MISC === */
+.empty-state{text-align:center;padding:50px 20px}
+.empty-state i{font-size:44px;color:var(--t3);display:block;margin-bottom:14px}
+.empty-state h3{font-size:15px;font-weight:600;color:var(--t2);margin-bottom:6px}
+.empty-state p{font-size:13px;color:var(--t3)}
+.sla-ok{color:var(--green);font-weight:600}
+.sla-warn{color:var(--yellow);font-weight:600}
+.sla-breach{color:var(--red);font-weight:700}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
+.text-sm{font-size:13px}.text-xs{font-size:12px}.text-muted{color:var(--t2)}
+.fw-bold{font-weight:700}.fw-600{font-weight:600}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.section-title{font-size:13px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--t2)}
+.report-num{font-size:32px;font-weight:800;color:var(--text);line-height:1}
+.report-lbl{font-size:12px;color:var(--t2);font-weight:500;margin-top:4px}
+.tag{display:inline-block;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600}
+.tag-system{background:#fff5f5;color:var(--primary-d);border:1px solid #fecaca}
+.tag-sub{background:#f5f3ff;color:var(--purple)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer;padding:6px 0;margin-bottom:16px;transition:var(--tr)}
+.back-btn:hover{color:var(--primary)}
+.steps{display:flex;align-items:center;gap:0;margin-bottom:20px}
+.step{display:flex;align-items:center;gap:8px;flex:1}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--border);color:var(--t2);flex-shrink:0}
+.step.done .step-num{background:var(--green);color:#fff}
+.step.active .step-num{background:var(--primary);color:#fff;box-shadow:0 0 0 4px rgba(220,38,38,.2)}
+.step-label{font-size:12px;font-weight:600;color:var(--t2)}
+.step.done .step-label,.step.active .step-label{color:var(--text)}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 8px}
+.step.done .step-line{background:var(--green)}
+.notice{padding:12px 16px;border-radius:10px;font-size:13px;display:flex;align-items:flex-start;gap:10px;margin:12px 0}
+.notice.info{background:#fff5f5;border:1px solid #fecaca;color:#b91c1c}
+.notice.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.notice.success{background:#f0fdf4;border:1px solid #a7f3d0;color:#065f46}
+/* === EMPLOYEE AUTOCOMPLETE === */
+.emp-search-outer{position:relative}
+.emp-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid var(--primary);border-radius:var(--rs);box-shadow:var(--shl);z-index:500;max-height:280px;overflow-y:auto;display:none}
+.emp-dropdown::-webkit-scrollbar{width:5px}.emp-dropdown::-webkit-scrollbar-thumb{background:#fecaca;border-radius:4px}
+.emp-row{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;border-bottom:1px solid #fff5f5;transition:var(--tr)}
+.emp-row:last-child{border-bottom:none}
+.emp-row:hover{background:#fff5f5}
+.emp-row-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+.emp-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff5f5;border:1.5px solid #fecaca;border-radius:var(--rs);position:relative}
+.emp-card-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;flex-shrink:0}
+.emp-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:none;background:rgba(220,38,38,.15);color:var(--primary-d);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:var(--tr)}
+.emp-clear:hover{background:rgba(220,38,38,.15);color:var(--red)}
+.emp-no-result{padding:20px;text-align:center;color:var(--t3);font-size:13px}
+.emp-count{font-size:11px;color:var(--t3);padding:6px 14px;background:#f8fafc;border-top:1px solid var(--border)}
+@media(max-width:1280px){.stats-grid{grid-template-columns:repeat(3,1fr)}.charts-row{grid-template-columns:1fr}}
+@media(max-width:960px){.detail-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="logo-icon">🐧</div>
+    <div class="logo-t">IT Support System</div>
+    <div class="logo-s">Application Support Management</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-lbl">เมนูหลัก</div>
+    <div class="nav-item active" data-view="dashboard" onclick="nav('dashboard')">
+      <div class="nav-icon"><i class="fas fa-gauge-high"></i></div>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item" data-view="tickets" onclick="nav('tickets')">
+      <div class="nav-icon"><i class="fas fa-ticket"></i></div>
+      <span>รายการแจ้งปัญหา</span>
+      <span class="nav-badge" id="nb-open" style="display:none">0</span>
+    </div>
+    <div class="nav-item" data-view="new-ticket" onclick="nav('new-ticket')">
+      <div class="nav-icon"><i class="fas fa-plus-circle"></i></div>
+      <span>แจ้งปัญหาใหม่</span>
+    </div>
+    <div class="nav-lbl" style="margin-top:8px">วิเคราะห์</div>
+    <div class="nav-item" data-view="reports" onclick="nav('reports')">
+      <div class="nav-icon"><i class="fas fa-chart-column"></i></div>
+      <span>รายงาน & วิเคราะห์</span>
+    </div>
+    <div class="nav-lbl" style="margin-top:8px">ระบบ</div>
+    <div class="nav-item" data-view="setup" onclick="nav('setup')">
+      <div class="nav-icon"><i class="fas fa-sliders"></i></div>
+      <span>ตั้งค่าระบบ</span>
+    </div>
+  </nav>
+  <div class="sb-foot">
+    <div class="avatar">IT</div>
+    <div>
+      <div class="u-name">ผู้ดูแลระบบ</div>
+      <div class="u-role">IT Support Team</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="page-title" id="page-title">Dashboard</div>
+    <div class="flex gap-2">
+      <button class="btn-icon" onclick="exportCSV()" title="Export CSV"><i class="fas fa-download"></i></button>
+      <button class="btn btn-primary" onclick="nav('new-ticket')"><i class="fas fa-plus"></i> แจ้งปัญหาใหม่</button>
+    </div>
+  </header>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="view-dashboard" class="view active">
+      <div id="dash-content"></div>
+    </div>
+
+    <!-- TICKET LIST -->
+    <div id="view-tickets" class="view">
+      <div id="ticket-list-content"></div>
+    </div>
+
+    <!-- NEW TICKET -->
+    <div id="view-new-ticket" class="view">
+      <div id="new-ticket-content"></div>
+    </div>
+
+    <!-- TICKET DETAIL -->
+    <div id="view-ticket-detail" class="view">
+      <div id="ticket-detail-content"></div>
+    </div>
+
+    <!-- SETUP -->
+    <div id="view-setup" class="view">
+      <div id="setup-content"></div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="view-reports" class="view">
+      <div id="reports-content"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL: Receive / In Progress -->
+<div class="modal-bg" id="modal-receive">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title"><i class="fas fa-user-check" style="color:var(--yellow);margin-right:8px"></i>รับเรื่องและเริ่มดำเนินการ</div>
+      <button class="modal-close" onclick="closeModal('modal-receive')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-bd">
+      <div class="form-group mb-4">
+        <label class="lbl">มอบหมายให้ (IT Staff) <span class="req">*</span></label>
+        <select class="sel" id="recv-staff"></select>
+      </div>
+      <div class="form-group">
+        <label class="lbl">หมายเหตุการรับเรื่อง</label>
+        <textarea class="input" id="recv-note" rows="3" placeholder="บันทึกหมายเหตุ..."></textarea>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-receive')">ยกเลิก</button>
+      <button class="btn btn-warning btn-sm" onclick="doReceive()"><i class="fas fa-play"></i> รับเรื่อง</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Solution -->
+<div class="modal-bg" id="modal-solution">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title"><i class="fas fa-wrench" style="color:var(--green);margin-right:8px"></i>บันทึกแนวทางแก้ไข</div>
+      <button class="modal-close" onclick="closeModal('modal-solution')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-bd">
+      <div class="notice info"><i class="fas fa-info-circle"></i><span>เมื่อบันทึกแล้ว สถานะจะเปลี่ยนเป็น "รอการยืนยัน" และส่งให้ผู้ใช้ตรวจสอบ</span></div>
+      <div class="form-group mt-3 mb-4">
+        <label class="lbl">วันที่แก้ไข <span class="req">*</span></label>
+        <input type="date" class="input" id="sol-date">
+      </div>
+      <div class="form-group">
+        <label class="lbl">แนวทางการแก้ไขปัญหา <span class="req">*</span></label>
+        <textarea class="input" id="sol-desc" rows="5" placeholder="อธิบายแนวทางการแก้ไขปัญหาอย่างละเอียด..."></textarea>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-solution')">ยกเลิก</button>
+      <button class="btn btn-success btn-sm" onclick="doSolution()"><i class="fas fa-check"></i> บันทึกและส่งยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Close -->
+<div class="modal-bg" id="modal-close">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title"><i class="fas fa-flag-checkered" style="color:var(--green);margin-right:8px"></i>ปิด Ticket</div>
+      <button class="modal-close" onclick="closeModal('modal-close')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-bd">
+      <div class="notice success"><i class="fas fa-check-circle"></i><span>ผู้ใช้ยืนยันการแก้ไขแล้ว กรุณาจัดกลุ่มปัญหาก่อนปิด Ticket</span></div>
+      <div class="form-group mt-3 mb-4">
+        <label class="lbl">หมวดหมู่ปัญหา (สำหรับวิเคราะห์) <span class="req">*</span></label>
+        <select class="sel" id="close-cat"></select>
+      </div>
+      <div class="form-group">
+        <label class="lbl">หมายเหตุการปิด</label>
+        <textarea class="input" id="close-note" rows="3" placeholder="หมายเหตุเพิ่มเติม..."></textarea>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-close')">ยกเลิก</button>
+      <button class="btn btn-success btn-sm" onclick="doClose()"><i class="fas fa-lock"></i> ปิด Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-box"></div>
+
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const SLA = { Critical: 4, High: 8, Medium: 24, Low: 72 }
+const STATUS = {
+  Open:        { label:'เปิด',              badge:'b-open',       icon:'fa-circle-dot',    color:'#dc2626', dot:'blue'   },
+  'In Progress':{ label:'กำลังดำเนินการ', badge:'b-inprogress', icon:'fa-spinner',       color:'#d97706', dot:'yellow' },
+  Pending:     { label:'รอการยืนยัน',     badge:'b-pending',    icon:'fa-clock',         color:'#7c3aed', dot:'purple' },
+  Closed:      { label:'ปิด',              badge:'b-closed',     icon:'fa-check-circle',  color:'#059669', dot:'green'  }
+}
+const PRIORITY = {
+  Critical:{ label:'วิกฤต',     badge:'b-critical', color:'#dc2626', icon:'fa-circle-exclamation' },
+  High:    { label:'สูง',       badge:'b-high',     color:'#ea580c', icon:'fa-arrow-up'            },
+  Medium:  { label:'ปานกลาง', badge:'b-medium',   color:'#d97706', icon:'fa-minus'                },
+  Low:     { label:'ต่ำ',       badge:'b-low',      color:'#059669', icon:'fa-arrow-down'          }
+}
+const DEFAULTS = {
+  systems:[
+    { id:1, name:'Oracle',           subs:['Inventory','Order Management','Account Payable','Account Receivable','General Ledger','Purchasing','Fixed Assets','HRMS'] },
+    { id:2, name:'Information System', subs:['PR Online','เบิกจ่าย Online','ระบบ HR Online','ระบบเวลาทำงาน','ระบบประเมินผล','Stock Online'] }
+  ],
+  categories:[
+    'ปัญหาการเข้าถึง / สิทธิ์การใช้งาน',
+    'ข้อมูลแสดงผิดพลาด',
+    'ระบบทำงานช้า / ประสิทธิภาพ',
+    'ปัญหาขั้นตอนการทำงาน',
+    'ต้องการอบรมการใช้งาน',
+    'บั๊ก / ข้อผิดพลาดของระบบ',
+    'การตั้งค่า / Configuration',
+    'ปัญหาเครือข่าย / Network',
+    'ขอเพิ่มฟีเจอร์ใหม่',
+    'ปัญหา Report / การ Print'
+  ],
+  itStaff:[
+    { id:'IT001', name:'สมชาย รักงาน',   role:'Senior Support' },
+    { id:'IT002', name:'สุดา ใจดี',        role:'Support Engineer' },
+    { id:'IT003', name:'วิชัย เก่งกาจ',   role:'Application Analyst' }
+  ],
+  departments:['การเงิน','บัญชี','ผลิต','คลังสินค้า','จัดซื้อ','ทรัพยากรบุคคล','IT','ขาย','การตลาด','วิศวกรรม','QA','ซ่อมบำรุง','โลจิสติกส์'],
+  factories:['โรงงาน 1 (สมุทรปราการ)','โรงงาน 2 (ระยอง)','สำนักงานใหญ่ (กรุงเทพ)','โรงงาน 3 (ชลบุรี)'],
+  employees:[
+    { id:'EMP001', name:'สมศักดิ์ วงษ์ดี',     department:'บัญชี',            factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP002', name:'มานะ สุขสบาย',          department:'การเงิน',          factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP003', name:'ลลิตา พรมแดง',           department:'ทรัพยากรบุคคล',   factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP023', name:'วิมล จันทร์แจ่ม',        department:'ทรัพยากรบุคคล',   factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP045', name:'นิตยา พงษ์ศรี',          department:'จัดซื้อ',          factory:'โรงงาน 1 (สมุทรปราการ)' },
+    { id:'EMP056', name:'ธนกร อินทร์ทอง',         department:'จัดซื้อ',          factory:'โรงงาน 1 (สมุทรปราการ)' },
+    { id:'EMP067', name:'พรชัย มณีรัตน์',          department:'ผลิต',             factory:'โรงงาน 1 (สมุทรปราการ)' },
+    { id:'EMP088', name:'ประยุทธ์ ทองสุข',         department:'คลังสินค้า',       factory:'โรงงาน 2 (ระยอง)' },
+    { id:'EMP092', name:'สุภาพร ดอกไม้',           department:'QA',               factory:'โรงงาน 2 (ระยอง)' },
+    { id:'EMP105', name:'อนุวัฒน์ ศรีเมือง',       department:'วิศวกรรม',         factory:'โรงงาน 2 (ระยอง)' },
+    { id:'EMP112', name:'ศิริพร มีสุข',            department:'การเงิน',          factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP120', name:'กิตติพงษ์ ฉิมพลี',        department:'ขาย',              factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP135', name:'นงนุช ทองแดง',            department:'บัญชี',            factory:'โรงงาน 3 (ชลบุรี)' },
+    { id:'EMP140', name:'วิไลวรรณ สุวรรณ',         department:'ซ่อมบำรุง',        factory:'โรงงาน 3 (ชลบุรี)' },
+    { id:'EMP155', name:'ประเสริฐ ยิ้มแย้ม',        department:'ผลิต',             factory:'โรงงาน 3 (ชลบุรี)' },
+    { id:'EMP162', name:'สมหญิง รักดี',            department:'โลจิสติกส์',       factory:'โรงงาน 1 (สมุทรปราการ)' },
+    { id:'EMP178', name:'พิมพ์ใจ แก้วใส',           department:'การตลาด',          factory:'สำนักงานใหญ่ (กรุงเทพ)' },
+    { id:'EMP190', name:'ชาญวิทย์ นาคประสิทธิ์',    department:'IT',               factory:'สำนักงานใหญ่ (กรุงเทพ)' }
+  ]
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let S = {
+  view:'dashboard',
+  tickets:[],
+  systems:[],
+  categories:[],
+  itStaff:[],
+  departments:[],
+  factories:[],
+  counter:1,
+  activeTicket:null,
+  setupTab:'systems',
+  employees:[],
+  filters:{ q:'', status:'', system:'', priority:'' },
+  charts:{},
+  newTicketPriority:'Medium'
+}
+
+// ============================================================
+// STORAGE
+// ============================================================
+function save(){
+  localStorage.setItem('its',JSON.stringify({
+    tickets:S.tickets, systems:S.systems, categories:S.categories,
+    itStaff:S.itStaff, departments:S.departments, factories:S.factories,
+    employees:S.employees, counter:S.counter
+  }))
+}
+function load(){
+  const d = localStorage.getItem('its')
+  if(d){
+    const p = JSON.parse(d)
+    S.tickets     = p.tickets     || []
+    S.systems     = p.systems     || DEFAULTS.systems
+    S.categories  = p.categories  || DEFAULTS.categories
+    S.itStaff     = p.itStaff     || DEFAULTS.itStaff
+    S.departments = p.departments || DEFAULTS.departments
+    S.factories   = p.factories   || DEFAULTS.factories
+    S.employees   = p.employees   || DEFAULTS.employees
+    S.counter     = p.counter     || 1
+  } else {
+    S.systems     = DEFAULTS.systems
+    S.categories  = DEFAULTS.categories
+    S.itStaff     = DEFAULTS.itStaff
+    S.departments = DEFAULTS.departments
+    S.factories   = DEFAULTS.factories
+    S.employees   = DEFAULTS.employees
+    loadSamples()
+    save()
+  }
+}
+function loadSamples(){
+  const now = new Date()
+  const dt = (d) => new Date(now.getTime() - d*86400000).toISOString()
+  const dd = (d) => new Date(now.getTime() - d*86400000).toISOString().split('T')[0]
+  S.tickets = [
+    {
+      id:'TK-'+year()+'-0001', dateReported:dd(15),
+      employeeId:'EMP001', employeeName:'สมศักดิ์ วงษ์ดี',
+      department:'บัญชี', factory:'สำนักงานใหญ่ (กรุงเทพ)',
+      mainSystem:'Oracle', subSystem:'Account Payable', priority:'High',
+      problem:'ไม่สามารถ Post Journal ได้ ระบบขึ้น Error "Period not open" ทำให้ไม่สามารถปิดงานได้',
+      status:'Closed', assignedTo:'IT001',
+      solutionDate:dd(15), solution:'เปิด Period ใน GL Module และแนะนำขั้นตอน Period Close ให้ผู้ใช้',
+      closedDate:dd(14), category:'การตั้งค่า / Configuration',
+      history:[
+        {action:'สร้าง Ticket',    by:'User',  at:dt(15), note:'แจ้งปัญหา', dot:'blue'},
+        {action:'รับเรื่อง',       by:'IT001', at:dt(15), note:'รับเรื่องและตรวจสอบ', dot:'yellow'},
+        {action:'รอการยืนยัน',    by:'IT001', at:dt(15), note:'แก้ไขแล้ว รอ User ยืนยัน', dot:'purple'},
+        {action:'ปิด Ticket',      by:'User',  at:dt(14), note:'ยืนยันการใช้งานได้แล้ว', dot:'green'}
+      ],
+      createdAt:dt(15)
+    },
+    {
+      id:'TK-'+year()+'-0002', dateReported:dd(10),
+      employeeId:'EMP045', employeeName:'นิตยา พงษ์ศรี',
+      department:'จัดซื้อ', factory:'โรงงาน 1 (สมุทรปราการ)',
+      mainSystem:'Information System', subSystem:'PR Online', priority:'Medium',
+      problem:'ไม่สามารถ Submit PR ได้ ระบบค้างที่หน้า Confirmation ไม่สามารถทำงานได้',
+      status:'Closed', assignedTo:'IT002',
+      solutionDate:dd(9), solution:'Clear Cache Browser และ Update Setting การส่งอีเมล Notification',
+      closedDate:dd(9), category:'บั๊ก / ข้อผิดพลาดของระบบ',
+      history:[
+        {action:'สร้าง Ticket',  by:'User',  at:dt(10), note:'แจ้งปัญหา', dot:'blue'},
+        {action:'รับเรื่อง',     by:'IT002', at:dt(10), note:'กำลังตรวจสอบ', dot:'yellow'},
+        {action:'รอการยืนยัน',  by:'IT002', at:dt(9),  note:'แก้ไขแล้ว', dot:'purple'},
+        {action:'ปิด Ticket',    by:'User',  at:dt(9),  note:'ใช้งานได้แล้ว', dot:'green'}
+      ],
+      createdAt:dt(10)
+    },
+    {
+      id:'TK-'+year()+'-0003', dateReported:dd(2),
+      employeeId:'EMP088', employeeName:'ประยุทธ์ ทองสุข',
+      department:'คลังสินค้า', factory:'โรงงาน 2 (ระยอง)',
+      mainSystem:'Oracle', subSystem:'Inventory', priority:'Critical',
+      problem:'ไม่สามารถ Receive Item ได้ ส่งผลต่อการผลิต มีสินค้ารอ Receive กว่า 50 รายการ',
+      status:'In Progress', assignedTo:'IT001',
+      solutionDate:null, solution:null,
+      closedDate:null, category:null,
+      history:[
+        {action:'สร้าง Ticket',  by:'User',  at:dt(2), note:'แจ้งปัญหาด่วน', dot:'blue'},
+        {action:'รับเรื่อง',     by:'IT001', at:dt(2), note:'รับเรื่องด่วน กำลังตรวจสอบ', dot:'yellow'}
+      ],
+      createdAt:dt(2)
+    },
+    {
+      id:'TK-'+year()+'-0004', dateReported:dd(1),
+      employeeId:'EMP023', employeeName:'วิมล จันทร์แจ่ม',
+      department:'ทรัพยากรบุคคล', factory:'สำนักงานใหญ่ (กรุงเทพ)',
+      mainSystem:'Information System', subSystem:'เบิกจ่าย Online', priority:'Low',
+      problem:'ต้องการเพิ่ม Approver ในระบบเบิกจ่าย เนื่องจากมีการเปลี่ยนแปลงโครงสร้างองค์กร',
+      status:'Open', assignedTo:null,
+      solutionDate:null, solution:null,
+      closedDate:null, category:null,
+      history:[
+        {action:'สร้าง Ticket', by:'User', at:dt(1), note:'แจ้งปัญหา', dot:'blue'}
+      ],
+      createdAt:dt(1)
+    },
+    {
+      id:'TK-'+year()+'-0005', dateReported:dd(0.5),
+      employeeId:'EMP112', employeeName:'ศิริพร มีสุข',
+      department:'การเงิน', factory:'สำนักงานใหญ่ (กรุงเทพ)',
+      mainSystem:'Oracle', subSystem:'General Ledger', priority:'High',
+      problem:'Report กำไรขาดทุนแสดงตัวเลขผิดพลาด ต้องรีบแก้ก่อนประชุม Board พรุ่งนี้',
+      status:'Pending', assignedTo:'IT003',
+      solutionDate:dd(0), solution:'ปรับ Mapping ของ Account Code และ Regenerate Report ใหม่',
+      closedDate:null, category:null,
+      history:[
+        {action:'สร้าง Ticket',  by:'User',  at:dt(0.5), note:'แจ้งปัญหาด่วน', dot:'blue'},
+        {action:'รับเรื่อง',     by:'IT003', at:dt(0.4), note:'รับเรื่อง', dot:'yellow'},
+        {action:'รอการยืนยัน',  by:'IT003', at:dt(0.1), note:'ปรับแก้แล้ว รอ User ยืนยัน', dot:'purple'}
+      ],
+      createdAt:dt(0.5)
+    }
+  ]
+  S.counter = 6
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function year(){ return new Date().getFullYear() }
+function ticketId(){ return 'TK-'+year()+'-'+String(S.counter).padStart(4,'0') }
+function fmtDate(iso){ if(!iso) return '-'; const d=new Date(iso); return d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'}) }
+function fmtDateTime(iso){ if(!iso) return '-'; const d=new Date(iso); return d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}) }
+function fmtDateInput(iso){ if(!iso) return ''; return iso.split('T')[0] }
+function elapsedHours(iso){ return (Date.now()-new Date(iso).getTime())/3600000 }
+function slaStatus(ticket){
+  if(ticket.status==='Closed') return { label:'ปิดแล้ว', cls:'sla-ok', pct:100 }
+  const h = elapsedHours(ticket.createdAt)
+  const limit = SLA[ticket.priority]||24
+  const pct = Math.min(Math.round(h/limit*100),100)
+  if(h >= limit) return { label:'เกิน SLA '+Math.round(h-limit)+' ชม.', cls:'sla-breach', pct:100, breach:true }
+  if(h >= limit*0.75) return { label:'ใกล้ครบ SLA', cls:'sla-warn', pct }
+  return { label:'ปกติ ('+Math.round(h)+'/'+limit+' ชม.)', cls:'sla-ok', pct }
+}
+function staffName(id){ const s=S.itStaff.find(x=>x.id===id); return s?s.name:id||'-' }
+function toast(msg, type='success'){
+  const box = document.getElementById('toast-box')
+  const icons = { success:'fa-circle-check', error:'fa-circle-xmark', warn:'fa-triangle-exclamation' }
+  const el = document.createElement('div')
+  el.className = `toast ${type}`
+  el.innerHTML = `<i class="fas ${icons[type]||icons.success} toast-icon"></i><span>${msg}</span>`
+  box.appendChild(el)
+  setTimeout(()=>el.remove(), 3500)
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open') }
+function openModal(id){ document.getElementById(id).classList.add('open') }
+function statusBadge(s){ const c=STATUS[s]; return c?`<span class="badge ${c.badge}"><i class="fas ${c.icon}"></i> ${c.label}</span>`:s }
+function priorityBadge(p){ const c=PRIORITY[p]; return c?`<span class="badge ${c.badge}">${c.label}</span>`:p }
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function nav(view, id=null){
+  S.view = view
+  if(id) S.activeTicket = id
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.view===view))
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+view))
+  const titles = {
+    'dashboard':'Dashboard','tickets':'รายการแจ้งปัญหา',
+    'new-ticket':'แจ้งปัญหาใหม่','ticket-detail':'รายละเอียด Ticket',
+    'setup':'ตั้งค่าระบบ','reports':'รายงาน & วิเคราะห์'
+  }
+  document.getElementById('page-title').textContent = titles[view]||view
+  updateBadge()
+  const renders = {
+    'dashboard':renderDashboard,'tickets':renderTickets,
+    'new-ticket':renderNewTicket,'ticket-detail':renderDetail,
+    'setup':renderSetup,'reports':renderReports
+  }
+  if(renders[view]) renders[view]()
+}
+function updateBadge(){
+  const cnt = S.tickets.filter(t=>t.status==='Open').length
+  const nb = document.getElementById('nb-open')
+  if(cnt>0){ nb.style.display=''; nb.textContent=cnt } else nb.style.display='none'
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard(){
+  const t = S.tickets
+  const total = t.length
+  const open = t.filter(x=>x.status==='Open').length
+  const inprog = t.filter(x=>x.status==='In Progress').length
+  const pending = t.filter(x=>x.status==='Pending').length
+  const closed = t.filter(x=>x.status==='Closed').length
+  const breach = t.filter(x=>x.status!=='Closed' && slaStatus(x).breach).length
+
+  const recent = [...t].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,6)
+
+  document.getElementById('dash-content').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card" onclick="nav('tickets')">
+        <div class="stat-ic blue"><i class="fas fa-ticket"></i></div>
+        <div><div class="stat-val">${total}</div><div class="stat-lbl">Ticket ทั้งหมด</div></div>
+      </div>
+      <div class="stat-card" onclick="nav('tickets');applyFilter('status','Open')">
+        <div class="stat-ic blue"><i class="fas fa-circle-dot"></i></div>
+        <div><div class="stat-val">${open}</div><div class="stat-lbl">รอดำเนินการ</div></div>
+      </div>
+      <div class="stat-card" onclick="nav('tickets');applyFilter('status','In Progress')">
+        <div class="stat-ic yellow"><i class="fas fa-spinner"></i></div>
+        <div><div class="stat-val">${inprog}</div><div class="stat-lbl">กำลังดำเนินการ</div></div>
+      </div>
+      <div class="stat-card" onclick="nav('tickets');applyFilter('status','Pending')">
+        <div class="stat-ic purple"><i class="fas fa-clock"></i></div>
+        <div><div class="stat-val">${pending}</div><div class="stat-lbl">รอการยืนยัน</div></div>
+      </div>
+      <div class="stat-card" onclick="nav('tickets');applyFilter('status','Closed')">
+        <div class="stat-ic green"><i class="fas fa-check-circle"></i></div>
+        <div><div class="stat-val">${closed}</div><div class="stat-lbl">ปิดแล้ว</div></div>
+      </div>
+    </div>
+
+    ${breach>0?`<div class="notice warn mb-4"><i class="fas fa-triangle-exclamation" style="font-size:18px"></i><div><strong>แจ้งเตือน SLA:</strong> มี ${breach} Ticket ที่เกินระยะเวลาที่กำหนด กรุณาตรวจสอบด่วน</div></div>`:''}
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-hd"><div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--primary);margin-right:6px"></i>สัดส่วนตามสถานะ</div></div>
+        <div class="chart-wrap"><canvas id="chart-status"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-hd"><div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--purple);margin-right:6px"></i>จำนวน Ticket ตามระบบงาน</div></div>
+        <div class="chart-wrap"><canvas id="chart-system"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title"><i class="fas fa-clock-rotate-left" style="color:var(--primary);margin-right:8px"></i>Ticket ล่าสุด</div>
+        <button class="btn btn-ghost btn-sm" onclick="nav('tickets')">ดูทั้งหมด <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Ticket No.</th><th>วันที่แจ้ง</th><th>ชื่อพนักงาน</th><th>ระบบ</th><th>ปัญหา</th><th>Priority</th><th>สถานะ</th><th>SLA</th>
+          </tr></thead>
+          <tbody>
+            ${recent.length===0?`<tr><td colspan="8"><div class="empty-state"><i class="fas fa-inbox"></i><h3>ยังไม่มี Ticket</h3></div></td></tr>`:
+              recent.map(t=>`
+              <tr class="clickable" onclick="openTicket('${t.id}')">
+                <td><span class="fw-bold" style="color:var(--primary)">${t.id}</span></td>
+                <td>${fmtDate(t.dateReported)}</td>
+                <td><div class="fw-600">${t.employeeName}</div><div class="text-xs">${t.department}</div></td>
+                <td><span class="tag tag-system">${t.mainSystem}</span></td>
+                <td style="max-width:220px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px" title="${t.problem}">${t.problem}</div></td>
+                <td>${priorityBadge(t.priority)}</td>
+                <td>${statusBadge(t.status)}</td>
+                <td><span class="${slaStatus(t).cls}">${slaStatus(t).label}</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `
+  setTimeout(()=>{
+    drawStatusChart()
+    drawSystemChart()
+  },50)
+}
+
+function drawStatusChart(){
+  const ctx = document.getElementById('chart-status')
+  if(!ctx) return
+  if(S.charts.status){ S.charts.status.destroy() }
+  const t = S.tickets
+  S.charts.status = new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:['เปิด','ดำเนินการ','รอยืนยัน','ปิด'],
+      datasets:[{
+        data:[
+          t.filter(x=>x.status==='Open').length,
+          t.filter(x=>x.status==='In Progress').length,
+          t.filter(x=>x.status==='Pending').length,
+          t.filter(x=>x.status==='Closed').length
+        ],
+        backgroundColor:['#ef4444','#f59e0b','#8b5cf6','#10b981'],
+        borderWidth:0, hoverOffset:6
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'right', labels:{ font:{size:12,family:'Sarabun'}, padding:12 } } }
+    }
+  })
+}
+
+function drawSystemChart(){
+  const ctx = document.getElementById('chart-system')
+  if(!ctx) return
+  if(S.charts.system){ S.charts.system.destroy() }
+  const systems = S.systems.map(s=>s.name)
+  const counts = systems.map(name=>S.tickets.filter(t=>t.mainSystem===name).length)
+  S.charts.system = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:systems,
+      datasets:[{
+        label:'จำนวน Ticket',
+        data:counts,
+        backgroundColor:['rgba(220,38,38,.75)','rgba(124,58,237,.75)','rgba(8,145,178,.75)','rgba(217,119,6,.75)'],
+        borderRadius:8, borderSkipped:false
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false} },
+      scales:{
+        y:{ beginAtZero:true, ticks:{stepSize:1}, grid:{color:'rgba(0,0,0,.04)'} },
+        x:{ grid:{display:false} }
+      }
+    }
+  })
+}
+
+// ============================================================
+// TICKET LIST
+// ============================================================
+function applyFilter(key, val){
+  S.filters[key] = val
+  if(S.view==='tickets') renderTickets()
+}
+
+function renderTickets(){
+  let rows = [...S.tickets].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
+  const q = S.filters.q.toLowerCase()
+  if(q) rows = rows.filter(t=>
+    t.id.toLowerCase().includes(q) ||
+    t.employeeName.toLowerCase().includes(q) ||
+    t.employeeId.toLowerCase().includes(q) ||
+    t.department.toLowerCase().includes(q) ||
+    t.problem.toLowerCase().includes(q)
+  )
+  if(S.filters.status) rows = rows.filter(t=>t.status===S.filters.status)
+  if(S.filters.system) rows = rows.filter(t=>t.mainSystem===S.filters.system)
+  if(S.filters.priority) rows = rows.filter(t=>t.priority===S.filters.priority)
+
+  document.getElementById('ticket-list-content').innerHTML = `
+    <div class="card">
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input class="input" placeholder="ค้นหา Ticket, ชื่อพนักงาน, แผนก..." value="${S.filters.q}"
+            oninput="S.filters.q=this.value;renderTickets()">
+        </div>
+        <select class="sel" style="width:150px" onchange="S.filters.status=this.value;renderTickets()">
+          <option value="">ทุกสถานะ</option>
+          ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${S.filters.status===k?'selected':''}>${v.label}</option>`).join('')}
+        </select>
+        <select class="sel" style="width:160px" onchange="S.filters.system=this.value;renderTickets()">
+          <option value="">ทุกระบบ</option>
+          ${S.systems.map(s=>`<option value="${s.name}" ${S.filters.system===s.name?'selected':''}>${s.name}</option>`).join('')}
+        </select>
+        <select class="sel" style="width:130px" onchange="S.filters.priority=this.value;renderTickets()">
+          <option value="">ทุก Priority</option>
+          ${Object.entries(PRIORITY).map(([k,v])=>`<option value="${k}" ${S.filters.priority===k?'selected':''}>${v.label}</option>`).join('')}
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="S.filters={q:'',status:'',system:'',priority:''};renderTickets()"><i class="fas fa-rotate-left"></i> ล้างตัวกรอง</button>
+        <span class="text-xs" style="margin-left:auto;color:var(--t3)">${rows.length} รายการ</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Ticket No.</th><th>วันที่แจ้ง</th><th>รหัส</th><th>ชื่อพนักงาน</th><th>แผนก / โรงงาน</th>
+            <th>ระบบหลัก</th><th>ระบบย่อย</th><th>Priority</th><th>สถานะ</th><th>ผู้รับผิดชอบ</th><th>SLA</th><th></th>
+          </tr></thead>
+          <tbody>
+            ${rows.length===0?`<tr><td colspan="12"><div class="empty-state"><i class="fas fa-search"></i><h3>ไม่พบข้อมูล</h3><p>ลองเปลี่ยนเงื่อนไขการค้นหา</p></div></td></tr>`:
+              rows.map(t=>{
+                const sla=slaStatus(t)
+                return `<tr class="clickable" onclick="openTicket('${t.id}')">
+                  <td><span class="fw-bold" style="color:var(--primary)">${t.id}</span></td>
+                  <td class="text-sm">${fmtDate(t.dateReported)}</td>
+                  <td class="text-sm text-muted">${t.employeeId}</td>
+                  <td><div class="fw-600">${t.employeeName}</div></td>
+                  <td><div class="text-sm">${t.department}</div><div class="text-xs">${t.factory}</div></td>
+                  <td><span class="tag tag-system">${t.mainSystem}</span></td>
+                  <td><span class="tag tag-sub">${t.subSystem}</span></td>
+                  <td>${priorityBadge(t.priority)}</td>
+                  <td>${statusBadge(t.status)}</td>
+                  <td class="text-sm">${staffName(t.assignedTo)}</td>
+                  <td><span class="${sla.cls}" style="font-size:12px">${sla.label}</span></td>
+                  <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openTicket('${t.id}')"><i class="fas fa-eye"></i></button></td>
+                </tr>`
+              }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `
+}
+
+function openTicket(id){
+  S.activeTicket = id
+  nav('ticket-detail')
+}
+
+// ============================================================
+// NEW TICKET
+// ============================================================
+function renderNewTicket(){
+  const depts = S.departments.map(d=>`<option>${d}</option>`).join('')
+  const facts = S.factories.map(f=>`<option>${f}</option>`).join('')
+  const sysList = S.systems.map(s=>`<option value="${s.name}">${s.name}</option>`).join('')
+
+  document.getElementById('new-ticket-content').innerHTML = `
+    <div class="notice info mb-4"><i class="fas fa-info-circle"></i><span>กรอกข้อมูลให้ครบถ้วนเพื่อช่วยให้ทีม IT แก้ไขปัญหาได้รวดเร็วขึ้น</span></div>
+    <div class="form-wrap">
+      <div style="margin-bottom:22px">
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px"><i class="fas fa-ticket" style="color:var(--primary);margin-right:8px"></i>แบบฟอร์มแจ้งปัญหา</div>
+        <div class="text-sm text-muted">กรุณากรอกข้อมูลให้ครบถ้วนและชัดเจน</div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)">
+        <i class="fas fa-user" style="margin-right:6px;color:var(--primary)"></i>ข้อมูลพนักงาน
+      </div>
+
+      <!-- EMPLOYEE SEARCH -->
+      <div class="form-group full mb-4">
+        <label class="lbl">ค้นหาพนักงาน <span class="req">*</span></label>
+
+        <!-- Selected card (hidden until chosen) -->
+        <div id="emp-selected" style="display:none">
+          <div class="emp-card">
+            <div class="emp-card-av" id="emp-card-av">ก</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:15px;font-weight:700" id="emp-card-name"></div>
+              <div style="font-size:12px;color:var(--t2);margin-top:2px" id="emp-card-info"></div>
+            </div>
+            <button class="emp-clear" onclick="clearEmployee()" title="เปลี่ยนพนักงาน"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+
+        <!-- Search box (shown when not selected) -->
+        <div id="emp-search-box">
+          <div class="emp-search-outer">
+            <div style="position:relative">
+              <i class="fas fa-search" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:13px;pointer-events:none"></i>
+              <input class="input" id="emp-q" style="padding-left:35px"
+                placeholder="พิมพ์รหัส หรือ ชื่อพนักงาน..."
+                oninput="empSearch()" onfocus="empSearch()" onblur="empHide()">
+            </div>
+            <div class="emp-dropdown" id="emp-dropdown"></div>
+          </div>
+          <div class="form-hint" style="margin-top:4px"><i class="fas fa-circle-info" style="margin-right:4px"></i>พิมพ์อย่างน้อย 1 ตัวอักษร หรือคลิกเพื่อแสดงรายการทั้งหมด &bull; หากไม่พบ สามารถเพิ่มพนักงานได้ที่ <span style="color:var(--primary);cursor:pointer;font-weight:600" onclick="nav('setup');S.setupTab='employees';renderSetup()">ตั้งค่าระบบ → พนักงาน</span></div>
+        </div>
+
+        <!-- Hidden fields -->
+        <input type="hidden" id="f-empid">
+        <input type="hidden" id="f-empname">
+      </div>
+
+      <!-- Dept & Factory (auto-filled, still editable) -->
+      <div class="form-grid mb-4" style="grid-template-columns:1fr 1fr">
+        <div class="form-group">
+          <label class="lbl">แผนก / หน่วยงาน <span class="req">*</span></label>
+          <select class="sel" id="f-dept"><option value="">เลือกแผนก</option>${depts}</select>
+        </div>
+        <div class="form-group">
+          <label class="lbl">โรงงาน / สถานที่ <span class="req">*</span></label>
+          <select class="sel" id="f-factory"><option value="">เลือกโรงงาน</option>${facts}</select>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)">
+        <i class="fas fa-desktop" style="margin-right:6px;color:var(--purple)"></i>ข้อมูลระบบและปัญหา
+      </div>
+      <div class="form-grid mb-4">
+        <div class="form-group">
+          <label class="lbl">ระบบงานหลัก <span class="req">*</span></label>
+          <select class="sel" id="f-system" onchange="updateSubSystems()"><option value="">เลือกระบบหลัก</option>${sysList}</select>
+        </div>
+        <div class="form-group">
+          <label class="lbl">ระบบงานย่อย <span class="req">*</span></label>
+          <select class="sel" id="f-subsystem"><option value="">เลือกระบบย่อย</option></select>
+        </div>
+        <div class="form-group">
+          <label class="lbl">วันที่แจ้งปัญหา <span class="req">*</span></label>
+          <input type="date" class="input" id="f-date" value="${new Date().toISOString().split('T')[0]}">
+        </div>
+        <div class="form-group">
+          <label class="lbl">ระดับความสำคัญ (Priority) <span class="req">*</span></label>
+          <div class="priority-row" id="priority-row">
+            <div class="pri-opt ${S.newTicketPriority==='Critical'?'sel-critical':''}" onclick="selPriority('Critical')"><span class="pri-icon">🔴</span>วิกฤต<div style="font-size:10px;color:inherit;opacity:.7;margin-top:2px">≤4 ชม.</div></div>
+            <div class="pri-opt ${S.newTicketPriority==='High'?'sel-high':''}" onclick="selPriority('High')"><span class="pri-icon">🟠</span>สูง<div style="font-size:10px;color:inherit;opacity:.7;margin-top:2px">≤8 ชม.</div></div>
+            <div class="pri-opt ${S.newTicketPriority==='Medium'?'sel-medium':'sel-medium'}" onclick="selPriority('Medium')"><span class="pri-icon">🟡</span>ปานกลาง<div style="font-size:10px;color:inherit;opacity:.7;margin-top:2px">≤24 ชม.</div></div>
+            <div class="pri-opt ${S.newTicketPriority==='Low'?'sel-low':''}" onclick="selPriority('Low')"><span class="pri-icon">🟢</span>ต่ำ<div style="font-size:10px;color:inherit;opacity:.7;margin-top:2px">≤72 ชม.</div></div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label class="lbl">รายละเอียดปัญหา <span class="req">*</span></label>
+          <textarea class="input" id="f-problem" rows="5" placeholder="อธิบายปัญหาที่พบให้ละเอียดที่สุด เช่น ขั้นตอนที่ทำ, Error ที่ขึ้น, ผลกระทบที่เกิดขึ้น..."></textarea>
+          <div class="form-hint">ยิ่งอธิบายละเอียด ยิ่งช่วยให้แก้ไขได้รวดเร็ว</div>
+        </div>
+      </div>
+
+      <div class="flex gap-2" style="justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border)">
+        <button class="btn btn-ghost" onclick="nav('tickets')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="submitTicket()"><i class="fas fa-paper-plane"></i> ส่งแจ้งปัญหา</button>
+      </div>
+    </div>
+  `
+  // Set correct priority selection visual
+  selPriority(S.newTicketPriority, false)
+}
+
+function selPriority(p, save=true){
+  if(save) S.newTicketPriority = p
+  document.querySelectorAll('.pri-opt').forEach(el=>el.className='pri-opt')
+  const row = document.getElementById('priority-row')
+  if(!row) return
+  const opts = row.querySelectorAll('.pri-opt')
+  const map = ['Critical','High','Medium','Low']
+  const clsMap = ['sel-critical','sel-high','sel-medium','sel-low']
+  opts.forEach((el,i)=>{ if(map[i]===p) el.classList.add(clsMap[i]) })
+}
+
+function updateSubSystems(){
+  const sys = document.getElementById('f-system').value
+  const sub = document.getElementById('f-subsystem')
+  const found = S.systems.find(s=>s.name===sys)
+  if(found){
+    sub.innerHTML = '<option value="">เลือกระบบย่อย</option>'+found.subs.map(s=>`<option>${s}</option>`).join('')
+  } else {
+    sub.innerHTML = '<option value="">เลือกระบบย่อย</option>'
+  }
+}
+
+function submitTicket(){
+  const empid   = document.getElementById('f-empid').value.trim()
+  const empname = document.getElementById('f-empname').value.trim()
+  const dept    = document.getElementById('f-dept').value
+  const factory = document.getElementById('f-factory').value
+  const system  = document.getElementById('f-system').value
+  const subsys  = document.getElementById('f-subsystem').value
+  const date    = document.getElementById('f-date').value
+  const problem = document.getElementById('f-problem').value.trim()
+  const priority= S.newTicketPriority
+
+  if(!empid||!empname||!dept||!factory||!system||!subsys||!date||!problem){
+    toast('กรุณากรอกข้อมูลให้ครบถ้วน','error'); return
+  }
+
+  const ticket = {
+    id:ticketId(), dateReported:date,
+    employeeId:empid, employeeName:empname,
+    department:dept, factory,
+    mainSystem:system, subSystem:subsys, priority,
+    problem, status:'Open', assignedTo:null,
+    solutionDate:null, solution:null,
+    closedDate:null, category:null,
+    history:[{action:'สร้าง Ticket', by:empname, at:new Date().toISOString(), note:'แจ้งปัญหา', dot:'blue'}],
+    createdAt:new Date().toISOString()
+  }
+  S.tickets.unshift(ticket)
+  S.counter++
+  save()
+  toast('สร้าง Ticket '+ticket.id+' เรียบร้อยแล้ว')
+  S.newTicketPriority = 'Medium'
+  nav('ticket-detail', ticket.id)
+}
+
+// ============================================================
+// EMPLOYEE AUTOCOMPLETE
+// ============================================================
+function empSearch(){
+  const q = (document.getElementById('emp-q').value||'').toLowerCase().trim()
+  const list = q
+    ? S.employees.filter(e=>e.id.toLowerCase().includes(q)||e.name.toLowerCase().includes(q)||e.department.toLowerCase().includes(q))
+    : [...S.employees]
+  const dd = document.getElementById('emp-dropdown')
+  if(!dd) return
+  if(!list.length){
+    dd.innerHTML = `<div class="emp-no-result"><i class="fas fa-user-slash" style="font-size:22px;display:block;margin-bottom:8px"></i>ไม่พบพนักงานที่ค้นหา<br><span style="font-size:11px">ลองใช้คำค้นหาอื่น หรือเพิ่มพนักงานในหน้าตั้งค่า</span></div>`
+    dd.style.display='block'; return
+  }
+  dd.innerHTML = list.slice(0,30).map(e=>`
+    <div class="emp-row" onmousedown="empSelect('${e.id}')">
+      <div class="emp-row-av">${e.name.charAt(0)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:600">${hilite(e.name,q)}</div>
+        <div style="font-size:12px;color:var(--t2)">${hilite(e.id,q)} &bull; ${e.department} &bull; ${e.factory}</div>
+      </div>
+    </div>`).join('')
+  + (list.length>30?`<div class="emp-count">แสดง 30 จาก ${list.length} รายการ — พิมพ์เพื่อค้นหาเพิ่มเติม</div>`:'')
+  dd.style.display='block'
+}
+function hilite(str, q){
+  if(!q) return str
+  return str.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'), '<mark style="background:#fef08a;border-radius:2px;padding:0 1px">$1</mark>')
+}
+function empHide(){ setTimeout(()=>{ const d=document.getElementById('emp-dropdown'); if(d)d.style.display='none' },180) }
+function empSelect(id){
+  const emp = S.employees.find(e=>e.id===id)
+  if(!emp) return
+  document.getElementById('f-empid').value   = emp.id
+  document.getElementById('f-empname').value  = emp.name
+  document.getElementById('f-dept').value     = emp.department
+  document.getElementById('f-factory').value  = emp.factory
+  document.getElementById('emp-card-av').textContent   = emp.name.charAt(0)
+  document.getElementById('emp-card-name').textContent = emp.name
+  document.getElementById('emp-card-info').textContent = `${emp.id} • ${emp.department} • ${emp.factory}`
+  document.getElementById('emp-selected').style.display  = ''
+  document.getElementById('emp-search-box').style.display = 'none'
+  const dd=document.getElementById('emp-dropdown'); if(dd)dd.style.display='none'
+}
+function clearEmployee(){
+  document.getElementById('f-empid').value  = ''
+  document.getElementById('f-empname').value= ''
+  document.getElementById('emp-q').value    = ''
+  document.getElementById('emp-selected').style.display   = 'none'
+  document.getElementById('emp-search-box').style.display  = ''
+  const dd=document.getElementById('emp-dropdown'); if(dd)dd.style.display='none'
+  setTimeout(()=>document.getElementById('emp-q')?.focus(),50)
+}
+
+// ============================================================
+// TICKET DETAIL
+// ============================================================
+function renderDetail(){
+  const ticket = S.tickets.find(t=>t.id===S.activeTicket)
+  if(!ticket){ document.getElementById('ticket-detail-content').innerHTML='<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>ไม่พบ Ticket</h3></div>'; return }
+
+  const sla = slaStatus(ticket)
+  const steps = ['Open','In Progress','Pending','Closed']
+  const stepLabels = ['เปิด','ดำเนินการ','รอยืนยัน','ปิด']
+  const curIdx = steps.indexOf(ticket.status)
+
+  const stepsHtml = steps.map((s,i)=>{
+    const done = i < curIdx
+    const active = i === curIdx
+    const line = i < steps.length-1 ? `<div class="step-line${done?' done':''}"></div>` : ''
+    return `<div class="step${done?' done':''}${active?' active':''}">
+      <div class="step-num">${done?'<i class="fas fa-check"></i>':active?'<i class="fas fa-circle-dot"></i>':(i+1)}</div>
+      <div class="step-label">${stepLabels[i]}</div>
+      ${line}
+    </div>`
+  }).join('')
+
+  let actionBtns = ''
+  if(ticket.status==='Open'){
+    actionBtns = `<button class="btn btn-warning" onclick="openReceive()"><i class="fas fa-play"></i> รับเรื่อง</button>`
+  } else if(ticket.status==='In Progress'){
+    actionBtns = `<button class="btn btn-success" onclick="openSolution()"><i class="fas fa-wrench"></i> บันทึกการแก้ไข</button>`
+  } else if(ticket.status==='Pending'){
+    actionBtns = `<button class="btn btn-primary" onclick="openClose()"><i class="fas fa-flag-checkered"></i> User ยืนยัน / ปิด Ticket</button>`
+  }
+
+  document.getElementById('ticket-detail-content').innerHTML = `
+    <div class="back-btn" onclick="nav('tickets')"><i class="fas fa-arrow-left"></i> กลับรายการ</div>
+
+    <div class="flex justify-between items-center mb-4" style="flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-size:22px;font-weight:800;color:var(--primary)">${ticket.id}</div>
+        <div class="flex gap-2 mt-3" style="flex-wrap:wrap">
+          ${statusBadge(ticket.status)}
+          ${priorityBadge(ticket.priority)}
+          <span class="chip"><i class="fas fa-clock" style="font-size:11px"></i> ${fmtDate(ticket.dateReported)}</span>
+          ${sla.breach?`<span class="badge" style="background:#fee2e2;color:#991b1b"><i class="fas fa-fire"></i> เกิน SLA</span>`:''}
+        </div>
+      </div>
+      <div class="flex gap-2">
+        ${actionBtns}
+      </div>
+    </div>
+
+    <div class="steps mb-4">${stepsHtml}</div>
+
+    <div class="detail-layout">
+      <!-- LEFT -->
+      <div>
+        <div class="card mb-3">
+          <div class="card-hd"><div class="card-title"><i class="fas fa-user" style="color:var(--primary);margin-right:8px"></i>ข้อมูลผู้แจ้ง</div></div>
+          <div class="card-bd">
+            <div class="info-grid">
+              <div class="info-item"><label>รหัสพนักงาน</label><div class="val">${ticket.employeeId}</div></div>
+              <div class="info-item"><label>ชื่อ-นามสกุล</label><div class="val">${ticket.employeeName}</div></div>
+              <div class="info-item"><label>แผนก / หน่วยงาน</label><div class="val">${ticket.department}</div></div>
+              <div class="info-item"><label>โรงงาน / สถานที่</label><div class="val">${ticket.factory}</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-hd"><div class="card-title"><i class="fas fa-desktop" style="color:var(--purple);margin-right:8px"></i>ข้อมูลระบบ</div></div>
+          <div class="card-bd">
+            <div class="info-grid">
+              <div class="info-item"><label>ระบบงานหลัก</label><div class="val"><span class="tag tag-system">${ticket.mainSystem}</span></div></div>
+              <div class="info-item"><label>ระบบงานย่อย</label><div class="val"><span class="tag tag-sub">${ticket.subSystem}</span></div></div>
+              <div class="info-item"><label>ผู้รับผิดชอบ (IT)</label><div class="val">${ticket.assignedTo?staffName(ticket.assignedTo):'<span class="text-muted">ยังไม่ได้รับมอบหมาย</span>'}</div></div>
+              <div class="info-item"><label>SLA Status</label><div class="val"><span class="${sla.cls}">${sla.label}</span></div></div>
+              ${ticket.category?`<div class="info-item full"><label>หมวดหมู่ปัญหา</label><div class="val">${ticket.category}</div></div>`:''}
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-box">
+          <h4><i class="fas fa-exclamation-triangle"></i> รายละเอียดปัญหา</h4>
+          <p>${ticket.problem}</p>
+        </div>
+
+        ${ticket.solution?`
+        <div class="solution-box">
+          <h4><i class="fas fa-check-circle"></i> แนวทางการแก้ไข (${fmtDate(ticket.solutionDate)})</h4>
+          <p>${ticket.solution}</p>
+        </div>`:''}
+
+        ${ticket.closedDate?`
+        <div class="info-grid mt-3">
+          <div class="info-item"><label>วันที่ปิด Ticket</label><div class="val" style="color:var(--green)">${fmtDate(ticket.closedDate)}</div></div>
+          <div class="info-item"><label>หมวดหมู่ปัญหา</label><div class="val">${ticket.category||'-'}</div></div>
+        </div>`:''}
+      </div>
+
+      <!-- RIGHT: TIMELINE -->
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title"><i class="fas fa-timeline" style="color:var(--cyan);margin-right:8px"></i>ประวัติดำเนินการ</div></div>
+          <div class="card-bd">
+            <div class="timeline">
+              ${ticket.history.map(h=>`
+              <div class="tl-item">
+                <div class="tl-dot ${h.dot||'gray'}"><i class="fas ${h.dot==='blue'?'fa-circle-plus':h.dot==='yellow'?'fa-play':h.dot==='purple'?'fa-clock':h.dot==='green'?'fa-check':'fa-circle'}"></i></div>
+                <div class="tl-body">
+                  <div class="tl-title">${h.action}</div>
+                  <div class="tl-time">${fmtDateTime(h.at)} &bull; ${h.by}</div>
+                  ${h.note?`<div class="tl-note">${h.note}</div>`:''}
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+// ============================================================
+// MODALS LOGIC
+// ============================================================
+function openReceive(){
+  const staffOpts = S.itStaff.map(s=>`<option value="${s.id}">${s.name} (${s.role||s.id})</option>`).join('')
+  document.getElementById('recv-staff').innerHTML = '<option value="">เลือกเจ้าหน้าที่</option>'+staffOpts
+  document.getElementById('recv-note').value = ''
+  openModal('modal-receive')
+}
+function doReceive(){
+  const staff = document.getElementById('recv-staff').value
+  const note  = document.getElementById('recv-note').value.trim()
+  if(!staff){ toast('กรุณาเลือกเจ้าหน้าที่ IT','error'); return }
+  const ticket = S.tickets.find(t=>t.id===S.activeTicket)
+  ticket.status = 'In Progress'
+  ticket.assignedTo = staff
+  ticket.history.push({ action:'รับเรื่อง', by:staffName(staff), at:new Date().toISOString(), note:note||'รับเรื่องและเริ่มดำเนินการ', dot:'yellow' })
+  save()
+  closeModal('modal-receive')
+  toast('รับเรื่อง Ticket เรียบร้อยแล้ว')
+  renderDetail()
+  updateBadge()
+}
+
+function openSolution(){
+  document.getElementById('sol-date').value = new Date().toISOString().split('T')[0]
+  document.getElementById('sol-desc').value = ''
+  openModal('modal-solution')
+}
+function doSolution(){
+  const date = document.getElementById('sol-date').value
+  const desc = document.getElementById('sol-desc').value.trim()
+  if(!date||!desc){ toast('กรุณากรอกข้อมูลให้ครบถ้วน','error'); return }
+  const ticket = S.tickets.find(t=>t.id===S.activeTicket)
+  ticket.status = 'Pending'
+  ticket.solutionDate = date
+  ticket.solution = desc
+  ticket.history.push({ action:'รอการยืนยัน', by:staffName(ticket.assignedTo)||'IT', at:new Date().toISOString(), note:'แก้ไขแล้ว รอ User ยืนยัน', dot:'purple' })
+  save()
+  closeModal('modal-solution')
+  toast('บันทึกการแก้ไขแล้ว รอผู้ใช้ยืนยัน')
+  renderDetail()
+}
+
+function openClose(){
+  const catOpts = S.categories.map(c=>`<option>${c}</option>`).join('')
+  document.getElementById('close-cat').innerHTML = '<option value="">เลือกหมวดหมู่ปัญหา</option>'+catOpts
+  document.getElementById('close-note').value = ''
+  openModal('modal-close')
+}
+function doClose(){
+  const cat  = document.getElementById('close-cat').value
+  const note = document.getElementById('close-note').value.trim()
+  if(!cat){ toast('กรุณาเลือกหมวดหมู่ปัญหา','error'); return }
+  const ticket = S.tickets.find(t=>t.id===S.activeTicket)
+  ticket.status = 'Closed'
+  ticket.category = cat
+  ticket.closedDate = new Date().toISOString().split('T')[0]
+  ticket.history.push({ action:'ปิด Ticket', by:'User', at:new Date().toISOString(), note:(note||'ผู้ใช้ยืนยันการแก้ไขแล้ว')+' | หมวดหมู่: '+cat, dot:'green' })
+  save()
+  closeModal('modal-close')
+  toast('ปิด Ticket เรียบร้อยแล้ว')
+  renderDetail()
+  updateBadge()
+}
+
+// ============================================================
+// SETUP
+// ============================================================
+function renderSetup(){
+  document.getElementById('setup-content').innerHTML = `
+    <div class="tabs" id="setup-tabs">
+      ${[
+        ['systems','<i class="fas fa-desktop"></i> ระบบงาน'],
+        ['categories','<i class="fas fa-tags"></i> หมวดหมู่ปัญหา'],
+        ['itstaff','<i class="fas fa-users-gear"></i> ทีม IT'],
+        ['employees','<i class="fas fa-id-card"></i> พนักงาน'],
+        ['departments','<i class="fas fa-building"></i> แผนก'],
+        ['factories','<i class="fas fa-industry"></i> โรงงาน']
+      ].map(([k,l])=>`<button class="tab-btn ${S.setupTab===k?'active':''}" onclick="switchSetupTab('${k}')">${l}</button>`).join('')}
+    </div>
+    <div id="setup-panes"></div>
+  `
+  renderSetupPane()
+}
+
+function switchSetupTab(tab){
+  S.setupTab = tab
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.textContent.includes(tabLabel(tab))))
+  // simpler: re-render
+  renderSetup()
+}
+
+function tabLabel(tab){
+  return {systems:'ระบบงาน',categories:'หมวดหมู่',itstaff:'ทีม IT',employees:'พนักงาน',departments:'แผนก',factories:'โรงงาน'}[tab]||tab
+}
+
+function renderSetupPane(){
+  const pane = document.getElementById('setup-panes')
+  if(S.setupTab==='systems') pane.innerHTML = renderSystemsSetup()
+  else if(S.setupTab==='categories') pane.innerHTML = renderCatSetup()
+  else if(S.setupTab==='itstaff') pane.innerHTML = renderStaffSetup()
+  else if(S.setupTab==='employees') pane.innerHTML = renderEmployeeSetup()
+  else if(S.setupTab==='departments') pane.innerHTML = renderListSetup('departments','แผนก')
+  else if(S.setupTab==='factories') pane.innerHTML = renderListSetup('factories','โรงงาน')
+}
+
+function renderSystemsSetup(){
+  return `
+    <div class="flex justify-between items-center mb-4">
+      <div style="font-size:14px;font-weight:700">ระบบงานทั้งหมด (${S.systems.length} ระบบ)</div>
+      <button class="btn btn-primary btn-sm" onclick="addSystem()"><i class="fas fa-plus"></i> เพิ่มระบบ</button>
+    </div>
+    ${S.systems.map((sys,i)=>`
+    <div class="card mb-3">
+      <div class="card-hd">
+        <div>
+          <div class="fw-bold">${sys.name}</div>
+          <div class="text-xs">${sys.subs.length} ระบบย่อย</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost btn-xs" onclick="addSubSystem(${i})"><i class="fas fa-plus"></i> เพิ่มระบบย่อย</button>
+          <button class="btn btn-danger btn-xs" onclick="deleteSystem(${i})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+      <div class="card-bd">
+        <div class="sub-tags">${sys.subs.map((s,j)=>`
+          <span class="sub-tag">${s} <span style="cursor:pointer;opacity:.6;margin-left:3px" onclick="deleteSubSystem(${i},${j})">×</span></span>
+        `).join('')}</div>
+      </div>
+    </div>`).join('')}
+  `
+}
+
+function renderCatSetup(){
+  return `
+    <div class="flex justify-between items-center mb-4">
+      <div style="font-size:14px;font-weight:700">หมวดหมู่ปัญหา (${S.categories.length} หมวด)</div>
+    </div>
+    <div class="setup-list">
+      ${S.categories.map((c,i)=>`
+      <div class="setup-item">
+        <div><div class="setup-item-name"><i class="fas fa-tag" style="color:var(--purple);margin-right:6px"></i>${c}</div></div>
+        <div class="setup-item-acts">
+          <button class="btn btn-danger btn-xs" onclick="deleteCategory(${i})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="add-row mt-4">
+      <input class="input" id="new-cat" placeholder="เพิ่มหมวดหมู่ใหม่..." style="flex:1">
+      <button class="btn btn-primary btn-sm" onclick="addCategory()"><i class="fas fa-plus"></i> เพิ่ม</button>
+    </div>
+  `
+}
+
+function renderStaffSetup(){
+  return `
+    <div class="flex justify-between items-center mb-4">
+      <div style="font-size:14px;font-weight:700">ทีม IT Support (${S.itStaff.length} คน)</div>
+    </div>
+    <div class="setup-list">
+      ${S.itStaff.map((s,i)=>`
+      <div class="setup-item">
+        <div class="flex items-center gap-3">
+          <div class="avatar" style="width:38px;height:38px;font-size:13px">${s.name.charAt(0)}</div>
+          <div>
+            <div class="setup-item-name">${s.name}</div>
+            <div class="setup-item-sub">${s.id} &bull; ${s.role||'IT Support'}</div>
+          </div>
+        </div>
+        <div class="setup-item-acts">
+          <button class="btn btn-danger btn-xs" onclick="deleteStaff(${i})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div style="background:var(--bg);border-radius:var(--rs);padding:16px;margin-top:16px;border:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:12px">เพิ่มเจ้าหน้าที่ใหม่</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="lbl">รหัส</label><input class="input" id="new-staff-id" placeholder="เช่น IT004"></div>
+        <div class="form-group"><label class="lbl">ชื่อ-นามสกุล</label><input class="input" id="new-staff-name" placeholder="ชื่อ-นามสกุล"></div>
+        <div class="form-group full"><label class="lbl">ตำแหน่ง</label><input class="input" id="new-staff-role" placeholder="เช่น Support Engineer"></div>
+      </div>
+      <button class="btn btn-primary btn-sm mt-3" onclick="addStaff()"><i class="fas fa-user-plus"></i> เพิ่มเจ้าหน้าที่</button>
+    </div>
+  `
+}
+
+function renderListSetup(key, label){
+  return `
+    <div class="flex justify-between items-center mb-4">
+      <div style="font-size:14px;font-weight:700">${label}ทั้งหมด (${S[key].length} รายการ)</div>
+    </div>
+    <div class="setup-list">
+      ${S[key].map((item,i)=>`
+      <div class="setup-item">
+        <div class="setup-item-name"><i class="fas fa-${key==='departments'?'building':'industry'}" style="color:var(--primary);margin-right:6px"></i>${item}</div>
+        <div class="setup-item-acts">
+          <button class="btn btn-danger btn-xs" onclick="deleteListItem('${key}',${i})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="add-row mt-4">
+      <input class="input" id="new-${key}" placeholder="เพิ่ม${label}ใหม่..." style="flex:1">
+      <button class="btn btn-primary btn-sm" onclick="addListItem('${key}')"><i class="fas fa-plus"></i> เพิ่ม</button>
+    </div>
+  `
+}
+
+function renderEmployeeSetup(){
+  const depts = S.departments.map(d=>`<option>${d}</option>`).join('')
+  const facts = S.factories.map(f=>`<option>${f}</option>`).join('')
+  const q = (window._empSetupQ||'').toLowerCase()
+  const list = q ? S.employees.filter(e=>e.id.toLowerCase().includes(q)||e.name.toLowerCase().includes(q)||e.department.toLowerCase().includes(q)) : S.employees
+  return `
+    <div class="flex justify-between items-center mb-3" style="flex-wrap:wrap;gap:10px">
+      <div style="font-size:14px;font-weight:700">ประวัติพนักงาน (${S.employees.length} คน)</div>
+      <div style="display:flex;gap:8px;flex:1;max-width:340px">
+        <div style="position:relative;flex:1">
+          <i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:12px"></i>
+          <input class="input" style="padding-left:32px;font-size:13px" placeholder="ค้นหาพนักงาน..." value="${window._empSetupQ||''}"
+            oninput="window._empSetupQ=this.value;renderSetupPane()">
+        </div>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="background:#fff;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shm);overflow:hidden">
+      <table>
+        <thead><tr>
+          <th>รหัสพนักงาน</th><th>ชื่อ-นามสกุล</th><th>แผนก</th><th>โรงงาน / สถานที่</th><th style="width:80px">จัดการ</th>
+        </tr></thead>
+        <tbody>
+          ${list.length===0?`<tr><td colspan="5"><div class="empty-state" style="padding:30px"><i class="fas fa-users"></i><h3>ไม่พบพนักงาน</h3></div></td></tr>`:
+            list.map((e,i)=>{
+              const realIdx = S.employees.indexOf(e)
+              return `<tr>
+                <td><span style="font-family:monospace;font-weight:600;color:var(--primary);font-size:13px">${e.id}</span></td>
+                <td><div class="flex items-center gap-2">
+                  <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0">${e.name.charAt(0)}</div>
+                  <span class="fw-600">${e.name}</span>
+                </div></td>
+                <td class="text-sm">${e.department}</td>
+                <td class="text-sm">${e.factory}</td>
+                <td><button class="btn btn-danger btn-xs" onclick="deleteEmployee(${realIdx})"><i class="fas fa-trash"></i></button></td>
+              </tr>`
+            }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="background:var(--bg);border-radius:var(--rs);padding:18px;margin-top:16px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:14px"><i class="fas fa-user-plus" style="color:var(--primary);margin-right:6px"></i>เพิ่มพนักงานใหม่</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="lbl">รหัสพนักงาน <span class="req">*</span></label><input class="input" id="ne-id" placeholder="เช่น EMP200"></div>
+        <div class="form-group"><label class="lbl">ชื่อ-นามสกุล <span class="req">*</span></label><input class="input" id="ne-name" placeholder="ชื่อ-นามสกุล"></div>
+        <div class="form-group"><label class="lbl">แผนก <span class="req">*</span></label>
+          <select class="sel" id="ne-dept"><option value="">เลือกแผนก</option>${depts}</select></div>
+        <div class="form-group"><label class="lbl">โรงงาน / สถานที่ <span class="req">*</span></label>
+          <select class="sel" id="ne-factory"><option value="">เลือกโรงงาน</option>${facts}</select></div>
+      </div>
+      <button class="btn btn-primary btn-sm mt-3" onclick="addEmployee()"><i class="fas fa-plus"></i> เพิ่มพนักงาน</button>
+    </div>
+  `
+}
+
+// Setup Actions
+function addSystem(){
+  const name = prompt('ชื่อระบบงานใหม่:')
+  if(!name||!name.trim()) return
+  S.systems.push({ id:Date.now(), name:name.trim(), subs:[] })
+  save(); renderSetup(); toast('เพิ่มระบบ '+name.trim()+' แล้ว')
+}
+function deleteSystem(i){
+  if(!confirm('ลบระบบ "'+S.systems[i].name+'" ?')) return
+  S.systems.splice(i,1); save(); renderSetup(); toast('ลบระบบแล้ว','warn')
+}
+function addSubSystem(i){
+  const name = prompt('ชื่อระบบย่อยใหม่:')
+  if(!name||!name.trim()) return
+  S.systems[i].subs.push(name.trim()); save(); renderSetup(); toast('เพิ่มระบบย่อยแล้ว')
+}
+function deleteSubSystem(i,j){
+  S.systems[i].subs.splice(j,1); save(); renderSetup()
+}
+function addCategory(){
+  const v = document.getElementById('new-cat').value.trim()
+  if(!v){ toast('กรุณากรอกชื่อหมวดหมู่','error'); return }
+  S.categories.push(v); save(); renderSetup(); toast('เพิ่มหมวดหมู่แล้ว')
+}
+function deleteCategory(i){
+  S.categories.splice(i,1); save(); renderSetup()
+}
+function addStaff(){
+  const id=document.getElementById('new-staff-id').value.trim()
+  const name=document.getElementById('new-staff-name').value.trim()
+  const role=document.getElementById('new-staff-role').value.trim()
+  if(!id||!name){ toast('กรุณากรอก ID และชื่อ','error'); return }
+  S.itStaff.push({ id, name, role }); save(); renderSetup(); toast('เพิ่มเจ้าหน้าที่แล้ว')
+}
+function deleteStaff(i){
+  S.itStaff.splice(i,1); save(); renderSetup()
+}
+function addListItem(key){
+  const v = document.getElementById('new-'+key).value.trim()
+  if(!v){ toast('กรุณากรอกข้อมูล','error'); return }
+  S[key].push(v); save(); renderSetup(); toast('เพิ่มข้อมูลแล้ว')
+}
+function deleteListItem(key,i){
+  S[key].splice(i,1); save(); renderSetup()
+}
+function addEmployee(){
+  const id      = document.getElementById('ne-id').value.trim()
+  const name    = document.getElementById('ne-name').value.trim()
+  const dept    = document.getElementById('ne-dept').value
+  const factory = document.getElementById('ne-factory').value
+  if(!id||!name||!dept||!factory){ toast('กรุณากรอกข้อมูลให้ครบถ้วน','error'); return }
+  if(S.employees.find(e=>e.id===id)){ toast('รหัสพนักงาน '+id+' มีอยู่แล้ว','error'); return }
+  S.employees.push({ id, name, department:dept, factory })
+  save(); renderSetupPane(); toast('เพิ่มพนักงาน '+name+' แล้ว')
+}
+function deleteEmployee(i){
+  const name = S.employees[i]?.name
+  if(!confirm('ลบพนักงาน "'+name+'" ออกจากระบบ?')) return
+  S.employees.splice(i,1); save(); renderSetupPane(); toast('ลบพนักงานแล้ว','warn')
+}
+
+// ============================================================
+// REPORTS
+// ============================================================
+function renderReports(){
+  const t = S.tickets
+  const closed = t.filter(x=>x.status==='Closed')
+  const open = t.filter(x=>x.status!=='Closed')
+  const breach = t.filter(x=>x.status!=='Closed'&&slaStatus(x).breach)
+
+  // Category breakdown
+  const catMap = {}
+  closed.forEach(ticket=>{ if(ticket.category){ catMap[ticket.category]=(catMap[ticket.category]||0)+1 } })
+  const catRows = Object.entries(catMap).sort((a,b)=>b[1]-a[1])
+
+  // System breakdown
+  const sysMap = {}
+  t.forEach(ticket=>{ sysMap[ticket.mainSystem]=(sysMap[ticket.mainSystem]||0)+1 })
+
+  // Priority breakdown
+  const priMap = { Critical:0, High:0, Medium:0, Low:0 }
+  t.forEach(ticket=>{ priMap[ticket.priority]=(priMap[ticket.priority]||0)+1 })
+
+  // Staff performance
+  const staffMap = {}
+  closed.forEach(ticket=>{ if(ticket.assignedTo){ staffMap[ticket.assignedTo]=(staffMap[ticket.assignedTo]||0)+1 } })
+
+  document.getElementById('reports-content').innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card">
+        <div class="stat-ic blue"><i class="fas fa-ticket"></i></div>
+        <div><div class="stat-val">${t.length}</div><div class="stat-lbl">Ticket ทั้งหมด</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ic green"><i class="fas fa-check-double"></i></div>
+        <div><div class="stat-val">${closed.length}</div><div class="stat-lbl">แก้ไขสำเร็จ</div><div class="stat-sub">${t.length?Math.round(closed.length/t.length*100):0}% อัตราการปิด</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ic yellow"><i class="fas fa-circle-dot"></i></div>
+        <div><div class="stat-val">${open.length}</div><div class="stat-lbl">กำลังดำเนินการ</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ic red"><i class="fas fa-fire"></i></div>
+        <div><div class="stat-val">${breach.length}</div><div class="stat-lbl">เกิน SLA</div></div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-hd"><div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--orange);margin-right:6px"></i>สัดส่วน Priority</div></div>
+        <div class="chart-wrap"><canvas id="r-chart-pri"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-hd"><div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--cyan);margin-right:6px"></i>Ticket ตามระบบงาน</div></div>
+        <div class="chart-wrap"><canvas id="r-chart-sys"></canvas></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card">
+        <div class="card-hd"><div class="card-title"><i class="fas fa-tags" style="color:var(--purple);margin-right:8px"></i>หมวดหมู่ปัญหา (Closed)</div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>หมวดหมู่</th><th>จำนวน</th><th>%</th></tr></thead>
+            <tbody>
+              ${catRows.length===0?`<tr><td colspan="3" style="text-align:center;color:var(--t3);padding:30px">ยังไม่มีข้อมูล</td></tr>`:
+                catRows.map(([cat,cnt])=>`
+                <tr>
+                  <td>${cat}</td>
+                  <td><span class="fw-bold">${cnt}</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--bg);border-radius:3px">
+                        <div style="width:${closed.length?Math.round(cnt/closed.length*100):0}%;height:100%;background:var(--purple);border-radius:3px"></div>
+                      </div>
+                      <span class="text-xs">${closed.length?Math.round(cnt/closed.length*100):0}%</span>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><div class="card-title"><i class="fas fa-users" style="color:var(--cyan);margin-right:8px"></i>ผลงานทีม IT (Closed)</div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>เจ้าหน้าที่</th><th>Ticket ที่ปิด</th><th>สัดส่วน</th></tr></thead>
+            <tbody>
+              ${Object.keys(staffMap).length===0?`<tr><td colspan="3" style="text-align:center;color:var(--t3);padding:30px">ยังไม่มีข้อมูล</td></tr>`:
+                Object.entries(staffMap).sort((a,b)=>b[1]-a[1]).map(([id,cnt])=>`
+                <tr>
+                  <td><div class="fw-600">${staffName(id)}</div><div class="text-xs">${id}</div></td>
+                  <td><span class="fw-bold" style="color:var(--green)">${cnt}</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--bg);border-radius:3px">
+                        <div style="width:${closed.length?Math.round(cnt/closed.length*100):0}%;height:100%;background:var(--green);border-radius:3px"></div>
+                      </div>
+                      <span class="text-xs">${closed.length?Math.round(cnt/closed.length*100):0}%</span>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-hd">
+        <div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--red);margin-right:8px"></i>Ticket ที่เกิน SLA</div>
+        <span class="badge b-critical">${breach.length} รายการ</span>
+      </div>
+      ${breach.length===0?`<div class="empty-state"><i class="fas fa-shield-check" style="color:var(--green)"></i><h3>ไม่มี Ticket เกิน SLA</h3><p>ทุก Ticket อยู่ในระยะเวลาที่กำหนด</p></div>`:`
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Ticket No.</th><th>พนักงาน</th><th>Priority</th><th>เปิดมา</th><th>SLA (ชม.)</th><th>เกินไป</th></tr></thead>
+          <tbody>
+            ${breach.map(ticket=>{
+              const h = elapsedHours(ticket.createdAt)
+              const limit = SLA[ticket.priority]
+              return `<tr class="clickable" onclick="openTicket('${ticket.id}')">
+                <td><span class="fw-bold" style="color:var(--red)">${ticket.id}</span></td>
+                <td>${ticket.employeeName}<br><span class="text-xs">${ticket.department}</span></td>
+                <td>${priorityBadge(ticket.priority)}</td>
+                <td>${Math.round(h)} ชม.</td>
+                <td>${limit} ชม.</td>
+                <td><span class="sla-breach">+${Math.round(h-limit)} ชม.</span></td>
+              </tr>`
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`}
+    </div>
+  `
+  setTimeout(()=>{
+    // Priority chart
+    const ctx1 = document.getElementById('r-chart-pri')
+    if(ctx1 && !S.charts.rpri){
+      S.charts.rpri = new Chart(ctx1,{
+        type:'doughnut',
+        data:{
+          labels:['วิกฤต','สูง','ปานกลาง','ต่ำ'],
+          datasets:[{ data:[priMap.Critical,priMap.High,priMap.Medium,priMap.Low], backgroundColor:['#ef4444','#f97316','#f59e0b','#10b981'], borderWidth:0, hoverOffset:6 }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ font:{size:12,family:'Sarabun'}, padding:12 } } } }
+      })
+    } else if(ctx1 && S.charts.rpri) { S.charts.rpri.destroy(); S.charts.rpri=null; drawReportCharts() }
+
+    // System chart
+    const ctx2 = document.getElementById('r-chart-sys')
+    if(ctx2){
+      if(S.charts.rsys) S.charts.rsys.destroy()
+      const sysNames = Object.keys(sysMap)
+      const sysCounts = sysNames.map(k=>sysMap[k])
+      S.charts.rsys = new Chart(ctx2,{
+        type:'bar',
+        data:{
+          labels:sysNames,
+          datasets:[{ label:'Ticket', data:sysCounts, backgroundColor:['rgba(220,38,38,.7)','rgba(124,58,237,.7)','rgba(8,145,178,.7)'], borderRadius:8, borderSkipped:false }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}} } }
+      })
+    }
+    // Create priority chart if not created
+    if(ctx1 && !S.charts.rpri){
+      S.charts.rpri = new Chart(ctx1,{
+        type:'doughnut',
+        data:{ labels:['วิกฤต','สูง','ปานกลาง','ต่ำ'], datasets:[{ data:[priMap.Critical,priMap.High,priMap.Medium,priMap.Low], backgroundColor:['#ef4444','#f97316','#f59e0b','#10b981'], borderWidth:0, hoverOffset:6 }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ font:{size:12,family:'Sarabun'}, padding:12 } } } }
+      })
+    }
+  },80)
+}
+
+// ============================================================
+// EXPORT CSV
+// ============================================================
+function exportCSV(){
+  if(S.tickets.length===0){ toast('ไม่มีข้อมูลสำหรับ Export','warn'); return }
+  const headers = ['Ticket No.','วันที่แจ้ง','รหัสพนักงาน','ชื่อพนักงาน','แผนก','โรงงาน','ระบบหลัก','ระบบย่อย','Priority','ปัญหา','สถานะ','ผู้รับผิดชอบ','วันที่แก้ไข','แนวทางแก้ไข','วันที่ปิด','หมวดหมู่']
+  const rows = S.tickets.map(t=>[
+    t.id, t.dateReported, t.employeeId, t.employeeName, t.department, t.factory,
+    t.mainSystem, t.subSystem, PRIORITY[t.priority]?.label||t.priority,
+    '"'+(t.problem||'').replace(/"/g,'""')+'"', STATUS[t.status]?.label||t.status,
+    staffName(t.assignedTo), t.solutionDate||'',
+    '"'+(t.solution||'').replace(/"/g,'""')+'"', t.closedDate||'', t.category||''
+  ])
+  const csv = [headers.join(','), ...rows.map(r=>r.join(','))].join('\n')
+  const blob = new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8'})
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url; a.download = 'IT-Support-'+new Date().toISOString().split('T')[0]+'.csv'
+  a.click(); URL.revokeObjectURL(url)
+  toast('Export CSV สำเร็จ')
+}
+
+// ============================================================
+// INIT
+// ============================================================
+load()
+nav('dashboard')
+</script>
+</body>
+</html>
